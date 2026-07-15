@@ -10,9 +10,6 @@ public class Phone
     public int PhoneId { get; set; }
 
     [Required]
-    public int CaseId { get; set; }
-
-    [Required]
     [MaxLength(25)]
     [Column(TypeName = "nvarchar(25)")]
     public string PhoneNumber { get; set; } = string.Empty;
@@ -31,8 +28,7 @@ public class Phone
 
     public bool IsBurner { get; set; }
 
-    [ForeignKey(nameof(CaseId))]
-    public Case Case { get; set; } = null!;
+    public ICollection<CasePhone> CasePhones { get; set; } = new List<CasePhone>();
 
     [InverseProperty(nameof(Relationship.SourcePhone))]
     public ICollection<Relationship> SourceRelationships { get; set; } = new List<Relationship>();

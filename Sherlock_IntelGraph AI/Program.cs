@@ -1,4 +1,6 @@
 using EvidenceRelationship.API.Data;
+using EvidenceRelationship.API.Repositories;
+using EvidenceRelationship.API.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +9,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<EvidenceDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("EvidenceGraphConnection")));
+builder.Services.AddScoped<ICaseRepository, CaseRepository>();
+builder.Services.AddScoped<IRuleBasedRelationshipAnalyzer, RuleBasedRelationshipAnalyzer>();
+builder.Services.AddScoped<IAIRelationshipAnalyzer, AIRelationshipAnalyzer>();
+builder.Services.AddScoped<IRelationshipMerger, RelationshipMerger>();
+builder.Services.AddScoped<IInvestigationAnalysisService, InvestigationAnalysisService>();
+builder.Services.AddScoped<GraphService>();
 
 var app = builder.Build();
 

@@ -9,9 +9,6 @@ public class Location
     [Key]
     public int LocationId { get; set; }
 
-    [Required]
-    public int CaseId { get; set; }
-
     [MaxLength(150)]
     [Column(TypeName = "nvarchar(150)")]
     public string? Name { get; set; }
@@ -29,8 +26,7 @@ public class Location
     [Column(TypeName = "datetime2")]
     public DateTime? ObservedAt { get; set; }
 
-    [ForeignKey(nameof(CaseId))]
-    public Case Case { get; set; } = null!;
+    public ICollection<CaseLocation> CaseLocations { get; set; } = new List<CaseLocation>();
 
     [InverseProperty(nameof(Relationship.SourceLocation))]
     public ICollection<Relationship> SourceRelationships { get; set; } = new List<Relationship>();

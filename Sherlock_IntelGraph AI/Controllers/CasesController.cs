@@ -1,5 +1,6 @@
 using EvidenceRelationship.API.Data;
 using EvidenceRelationship.API.DTOs;
+using EvidenceRelationship.API.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,10 +11,12 @@ namespace EvidenceRelationship.API.Controllers;
 public class CasesController : ControllerBase
 {
     private readonly EvidenceDbContext _dbContext;
+    private readonly ICaseRepository _caseRepository;
 
-    public CasesController(EvidenceDbContext dbContext)
+    public CasesController(EvidenceDbContext dbContext, ICaseRepository caseRepository)
     {
         _dbContext = dbContext;
+        _caseRepository = caseRepository;
     }
 
     [HttpGet]
@@ -39,14 +42,7 @@ public class CasesController : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<CaseDetailsDto>> GetCaseById(int id, CancellationToken cancellationToken)
     {
-        var caseDetails = await _dbContext.Cases
-            .AsNoTracking()
-            .Include(c => c.Persons)
-            .Include(c => c.Vehicles)
-            .Include(c => c.Phones)
-            .Include(c => c.Locations)
-            .Include(c => c.Relationships)
-            .SingleOrDefaultAsync(c => c.CaseId == id, cancellationToken);
+        var caseDetails = await _caseRepository.GetCaseWithDetailsAsync(id, cancellationToken);
 
         if (caseDetails is null)
         {
@@ -62,56 +58,68 @@ public class CasesController : ControllerBase
             Status = caseDetails.Status,
             OpenedOn = caseDetails.OpenedOn,
             ClosedOn = caseDetails.ClosedOn,
-            Suspects = caseDetails.Persons
-                .OrderBy(p => p.LastName)
-                .ThenBy(p => p.FirstName)
-                .Select(p => new SuspectDto
+            Persons = caseDetails.CasePersons
+                .OrderBy(cp => cp.Person.LastName)
+                .ThenBy(cp => cp.Person.FirstName)
+                .Select(cp => new CasePersonDto
                 {
-                    PersonId = p.PersonId,
-                    FirstName = p.FirstName,
-                    LastName = p.LastName,
-                    Alias = p.Alias,
-                    DateOfBirth = p.DateOfBirth,
-                    GovernmentId = p.GovernmentId,
-                    IsPersonOfInterest = p.IsPersonOfInterest
+                    CaseId = cp.CaseId,
+                    PersonId = cp.PersonId,
+                    CaseRole = cp.CaseRole,
+                    ConfidenceScore = cp.ConfidenceScore,
+                    FirstName = cp.Person.FirstName,
+                    LastName = cp.Person.LastName,
+                    Alias = cp.Person.Alias,
+                    DateOfBirth = cp.Person.DateOfBirth,
+                    GovernmentId = cp.Person.GovernmentId,
+                    IsPersonOfInterest = cp.Person.IsPersonOfInterest
                 })
                 .ToList(),
-            Vehicles = caseDetails.Vehicles
-                .OrderBy(v => v.PlateNumber)
-                .Select(v => new VehicleDto
+            Vehicles = caseDetails.CaseVehicles
+                .OrderBy(cv => cv.Vehicle.PlateNumber)
+                .Select(cv => new CaseVehicleDto
                 {
-                    VehicleId = v.VehicleId,
-                    PlateNumber = v.PlateNumber,
-                    Vin = v.Vin,
-                    Make = v.Make,
-                    Model = v.Model,
-                    Color = v.Color,
-                    Year = v.Year,
-                    IsStolen = v.IsStolen
+                    CaseId = cv.CaseId,
+                    VehicleId = cv.VehicleId,
+                    CaseRole = cv.CaseRole,
+                    ConfidenceScore = cv.ConfidenceScore,
+                    PlateNumber = cv.Vehicle.PlateNumber,
+                    Vin = cv.Vehicle.Vin,
+                    Make = cv.Vehicle.Make,
+                    Model = cv.Vehicle.Model,
+                    Color = cv.Vehicle.Color,
+                    Year = cv.Vehicle.Year,
+                    IsStolen = cv.Vehicle.IsStolen
                 })
                 .ToList(),
-            Phones = caseDetails.Phones
-                .OrderBy(p => p.PhoneNumber)
-                .Select(p => new PhoneDto
+            Phones = caseDetails.CasePhones
+                .OrderBy(cp => cp.Phone.PhoneNumber)
+                .Select(cp => new CasePhoneDto
                 {
-                    PhoneId = p.PhoneId,
-                    PhoneNumber = p.PhoneNumber,
-                    Imei = p.Imei,
-                    Imsi = p.Imsi,
-                    Carrier = p.Carrier,
-                    IsBurner = p.IsBurner
+                    CaseId = cp.CaseId,
+                    PhoneId = cp.PhoneId,
+                    CaseRole = cp.CaseRole,
+                    ConfidenceScore = cp.ConfidenceScore,
+                    PhoneNumber = cp.Phone.PhoneNumber,
+                    Imei = cp.Phone.Imei,
+                    Imsi = cp.Phone.Imsi,
+                    Carrier = cp.Phone.Carrier,
+                    IsBurner = cp.Phone.IsBurner
                 })
                 .ToList(),
-            Locations = caseDetails.Locations
-                .OrderBy(l => l.ObservedAt)
-                .Select(l => new LocationDto
+            Locations = caseDetails.CaseLocations
+                .OrderBy(cl => cl.Location.ObservedAt)
+                .Select(cl => new CaseLocationDto
                 {
-                    LocationId = l.LocationId,
-                    Name = l.Name,
-                    Address = l.Address,
-                    Latitude = l.Latitude,
-                    Longitude = l.Longitude,
-                    ObservedAt = l.ObservedAt
+                    CaseId = cl.CaseId,
+                    LocationId = cl.LocationId,
+                    CaseRole = cl.CaseRole,
+                    ConfidenceScore = cl.ConfidenceScore,
+                    Name = cl.Location.Name,
+                    Address = cl.Location.Address,
+                    Latitude = cl.Location.Latitude,
+                    Longitude = cl.Location.Longitude,
+                    ObservedAt = cl.Location.ObservedAt
                 })
                 .ToList(),
             Evidence = caseDetails.Relationships
@@ -148,18 +156,9 @@ public class CasesController : ControllerBase
             return BadRequest("Query parameter 'keyword' is required.");
         }
 
-        var term = $"%{keyword.Trim()}%";
+        var matchedCases = await _caseRepository.SearchCasesWithDetailsAsync(keyword, cancellationToken);
 
-        var cases = await _dbContext.Cases
-            .AsNoTracking()
-            .Where(c =>
-                EF.Functions.Like(c.CaseNumber, term) ||
-                c.Persons.Any(p =>
-                    EF.Functions.Like(p.FirstName, term) ||
-                    EF.Functions.Like(p.LastName, term) ||
-                    (p.Alias != null && EF.Functions.Like(p.Alias, term))) ||
-                c.Vehicles.Any(v => EF.Functions.Like(v.PlateNumber, term)) ||
-                c.Phones.Any(p => EF.Functions.Like(p.PhoneNumber, term)))
+        var cases = matchedCases
             .OrderByDescending(c => c.OpenedOn)
             .Select(c => new CaseGridDto
             {
@@ -170,7 +169,7 @@ public class CasesController : ControllerBase
                 OpenedOn = c.OpenedOn,
                 ClosedOn = c.ClosedOn
             })
-            .ToListAsync(cancellationToken);
+            .ToList();
 
         return Ok(cases);
     }
@@ -180,19 +179,16 @@ public class CasesController : ControllerBase
         int id,
         CancellationToken cancellationToken)
     {
-        var caseExists = await _dbContext.Cases
-            .AsNoTracking()
-            .AnyAsync(c => c.CaseId == id, cancellationToken);
+        var caseExists = await _caseRepository.CaseExistsAsync(id, cancellationToken);
 
         if (!caseExists)
         {
             return NotFound();
         }
 
-        var relationships = await _dbContext.Relationships
-            .AsNoTracking()
-            .Where(r => r.CaseId == id)
-            .OrderByDescending(r => r.DetectedOn)
+        var relationships = await _caseRepository.GetCaseRelationshipsAsync(id, cancellationToken);
+
+        var response = relationships
             .Select(r => new CaseRelationshipDto
             {
                 RelationshipId = r.RelationshipId,
@@ -209,8 +205,8 @@ public class CasesController : ControllerBase
                 TargetPhoneId = r.TargetPhoneId,
                 TargetLocationId = r.TargetLocationId
             })
-            .ToListAsync(cancellationToken);
+            .ToList();
 
-        return Ok(relationships);
+        return Ok(response);
     }
 }

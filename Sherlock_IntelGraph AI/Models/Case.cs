@@ -32,9 +32,9 @@ public class Case
     [Column(TypeName = "nvarchar(30)")]
     public string? Status { get; set; }
 
-    public ICollection<Person> Persons { get; set; } = new List<Person>();
-    public ICollection<Vehicle> Vehicles { get; set; } = new List<Vehicle>();
-    public ICollection<Phone> Phones { get; set; } = new List<Phone>();
-    public ICollection<Location> Locations { get; set; } = new List<Location>();
+    public ICollection<CasePerson> CasePersons { get; set; } = new List<CasePerson>();
+    public ICollection<CaseVehicle> CaseVehicles { get; set; } = new List<CaseVehicle>();
+    public ICollection<CasePhone> CasePhones { get; set; } = new List<CasePhone>();
+    public ICollection<CaseLocation> CaseLocations { get; set; } = new List<CaseLocation>();
     public ICollection<Relationship> Relationships { get; set; } = new List<Relationship>();
 }

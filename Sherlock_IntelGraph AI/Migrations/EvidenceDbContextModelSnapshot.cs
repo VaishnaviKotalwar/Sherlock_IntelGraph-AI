@@ -198,6 +198,614 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EvidenceRelationship.API.Models.CaseLocation", b =>
+                {
+                    b.Property<int>("CaseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LocationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CaseRole")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<decimal>("ConfidenceScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("CaseId", "LocationId");
+
+                    b.HasIndex("LocationId");
+
+                    b.ToTable("CaseLocations", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            CaseId = 1,
+                            LocationId = 1,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 97.00m
+                        },
+                        new
+                        {
+                            CaseId = 1,
+                            LocationId = 6,
+                            CaseRole = "LinkedScene",
+                            ConfidenceScore = 76.80m
+                        },
+                        new
+                        {
+                            CaseId = 2,
+                            LocationId = 2,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 90.15m
+                        },
+                        new
+                        {
+                            CaseId = 2,
+                            LocationId = 8,
+                            CaseRole = "LinkedScene",
+                            ConfidenceScore = 71.40m
+                        },
+                        new
+                        {
+                            CaseId = 3,
+                            LocationId = 3,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 92.60m
+                        },
+                        new
+                        {
+                            CaseId = 4,
+                            LocationId = 4,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 89.55m
+                        },
+                        new
+                        {
+                            CaseId = 5,
+                            LocationId = 5,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 94.25m
+                        },
+                        new
+                        {
+                            CaseId = 6,
+                            LocationId = 6,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 96.10m
+                        },
+                        new
+                        {
+                            CaseId = 7,
+                            LocationId = 7,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 88.30m
+                        },
+                        new
+                        {
+                            CaseId = 8,
+                            LocationId = 8,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 87.45m
+                        },
+                        new
+                        {
+                            CaseId = 8,
+                            LocationId = 2,
+                            CaseRole = "LinkedScene",
+                            ConfidenceScore = 68.20m
+                        },
+                        new
+                        {
+                            CaseId = 9,
+                            LocationId = 9,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 84.90m
+                        },
+                        new
+                        {
+                            CaseId = 10,
+                            LocationId = 10,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 91.75m
+                        },
+                        new
+                        {
+                            CaseId = 11,
+                            LocationId = 11,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 90.40m
+                        },
+                        new
+                        {
+                            CaseId = 12,
+                            LocationId = 12,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 97.35m
+                        },
+                        new
+                        {
+                            CaseId = 12,
+                            LocationId = 1,
+                            CaseRole = "LinkedScene",
+                            ConfidenceScore = 79.60m
+                        },
+                        new
+                        {
+                            CaseId = 13,
+                            LocationId = 13,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 86.55m
+                        },
+                        new
+                        {
+                            CaseId = 14,
+                            LocationId = 14,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 93.80m
+                        },
+                        new
+                        {
+                            CaseId = 15,
+                            LocationId = 15,
+                            CaseRole = "PrimaryScene",
+                            ConfidenceScore = 89.10m
+                        });
+                });
+
+            modelBuilder.Entity("EvidenceRelationship.API.Models.CasePerson", b =>
+                {
+                    b.Property<int>("CaseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PersonId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CaseRole")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<decimal>("ConfidenceScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("CaseId", "PersonId");
+
+                    b.HasIndex("PersonId");
+
+                    b.ToTable("CasePersons", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            CaseId = 1,
+                            PersonId = 1,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 96.40m
+                        },
+                        new
+                        {
+                            CaseId = 1,
+                            PersonId = 6,
+                            CaseRole = "Accomplice",
+                            ConfidenceScore = 81.25m
+                        },
+                        new
+                        {
+                            CaseId = 2,
+                            PersonId = 2,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 92.10m
+                        },
+                        new
+                        {
+                            CaseId = 2,
+                            PersonId = 8,
+                            CaseRole = "Witness",
+                            ConfidenceScore = 63.50m
+                        },
+                        new
+                        {
+                            CaseId = 3,
+                            PersonId = 3,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 90.30m
+                        },
+                        new
+                        {
+                            CaseId = 3,
+                            PersonId = 10,
+                            CaseRole = "Associate",
+                            ConfidenceScore = 72.80m
+                        },
+                        new
+                        {
+                            CaseId = 4,
+                            PersonId = 4,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 88.00m
+                        },
+                        new
+                        {
+                            CaseId = 4,
+                            PersonId = 11,
+                            CaseRole = "PersonOfInterest",
+                            ConfidenceScore = 69.40m
+                        },
+                        new
+                        {
+                            CaseId = 5,
+                            PersonId = 5,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 94.10m
+                        },
+                        new
+                        {
+                            CaseId = 6,
+                            PersonId = 6,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 95.60m
+                        },
+                        new
+                        {
+                            CaseId = 6,
+                            PersonId = 1,
+                            CaseRole = "Associate",
+                            ConfidenceScore = 84.75m
+                        },
+                        new
+                        {
+                            CaseId = 7,
+                            PersonId = 7,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 91.10m
+                        },
+                        new
+                        {
+                            CaseId = 8,
+                            PersonId = 8,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 86.20m
+                        },
+                        new
+                        {
+                            CaseId = 8,
+                            PersonId = 2,
+                            CaseRole = "Associate",
+                            ConfidenceScore = 70.95m
+                        },
+                        new
+                        {
+                            CaseId = 9,
+                            PersonId = 9,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 89.45m
+                        },
+                        new
+                        {
+                            CaseId = 10,
+                            PersonId = 10,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 90.85m
+                        },
+                        new
+                        {
+                            CaseId = 11,
+                            PersonId = 11,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 93.15m
+                        },
+                        new
+                        {
+                            CaseId = 12,
+                            PersonId = 12,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 96.75m
+                        },
+                        new
+                        {
+                            CaseId = 12,
+                            PersonId = 1,
+                            CaseRole = "Associate",
+                            ConfidenceScore = 80.30m
+                        },
+                        new
+                        {
+                            CaseId = 13,
+                            PersonId = 13,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 87.55m
+                        },
+                        new
+                        {
+                            CaseId = 14,
+                            PersonId = 14,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 92.90m
+                        },
+                        new
+                        {
+                            CaseId = 14,
+                            PersonId = 2,
+                            CaseRole = "Associate",
+                            ConfidenceScore = 74.00m
+                        },
+                        new
+                        {
+                            CaseId = 15,
+                            PersonId = 15,
+                            CaseRole = "Suspect",
+                            ConfidenceScore = 89.95m
+                        });
+                });
+
+            modelBuilder.Entity("EvidenceRelationship.API.Models.CasePhone", b =>
+                {
+                    b.Property<int>("CaseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PhoneId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CaseRole")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<decimal>("ConfidenceScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("CaseId", "PhoneId");
+
+                    b.HasIndex("PhoneId");
+
+                    b.ToTable("CasePhones", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            CaseId = 1,
+                            PhoneId = 1,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 94.60m
+                        },
+                        new
+                        {
+                            CaseId = 2,
+                            PhoneId = 2,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 89.30m
+                        },
+                        new
+                        {
+                            CaseId = 3,
+                            PhoneId = 3,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 84.25m
+                        },
+                        new
+                        {
+                            CaseId = 4,
+                            PhoneId = 4,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 86.70m
+                        },
+                        new
+                        {
+                            CaseId = 5,
+                            PhoneId = 5,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 93.20m
+                        },
+                        new
+                        {
+                            CaseId = 6,
+                            PhoneId = 1,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 95.90m
+                        },
+                        new
+                        {
+                            CaseId = 7,
+                            PhoneId = 7,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 82.55m
+                        },
+                        new
+                        {
+                            CaseId = 8,
+                            PhoneId = 2,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 91.05m
+                        },
+                        new
+                        {
+                            CaseId = 9,
+                            PhoneId = 9,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 80.35m
+                        },
+                        new
+                        {
+                            CaseId = 10,
+                            PhoneId = 10,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 87.10m
+                        },
+                        new
+                        {
+                            CaseId = 11,
+                            PhoneId = 11,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 91.40m
+                        },
+                        new
+                        {
+                            CaseId = 12,
+                            PhoneId = 1,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 96.20m
+                        },
+                        new
+                        {
+                            CaseId = 13,
+                            PhoneId = 13,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 86.45m
+                        },
+                        new
+                        {
+                            CaseId = 14,
+                            PhoneId = 2,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 94.15m
+                        },
+                        new
+                        {
+                            CaseId = 15,
+                            PhoneId = 15,
+                            CaseRole = "Coordinator",
+                            ConfidenceScore = 85.95m
+                        });
+                });
+
+            modelBuilder.Entity("EvidenceRelationship.API.Models.CaseVehicle", b =>
+                {
+                    b.Property<int>("CaseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VehicleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CaseRole")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<decimal>("ConfidenceScore")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("CaseId", "VehicleId");
+
+                    b.HasIndex("VehicleId");
+
+                    b.ToTable("CaseVehicles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            CaseId = 1,
+                            VehicleId = 1,
+                            CaseRole = "Getaway",
+                            ConfidenceScore = 95.10m
+                        },
+                        new
+                        {
+                            CaseId = 2,
+                            VehicleId = 2,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 88.45m
+                        },
+                        new
+                        {
+                            CaseId = 3,
+                            VehicleId = 3,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 90.20m
+                        },
+                        new
+                        {
+                            CaseId = 4,
+                            VehicleId = 4,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 87.75m
+                        },
+                        new
+                        {
+                            CaseId = 5,
+                            VehicleId = 5,
+                            CaseRole = "Distribution",
+                            ConfidenceScore = 91.35m
+                        },
+                        new
+                        {
+                            CaseId = 6,
+                            VehicleId = 1,
+                            CaseRole = "Getaway",
+                            ConfidenceScore = 96.00m
+                        },
+                        new
+                        {
+                            CaseId = 7,
+                            VehicleId = 7,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 92.65m
+                        },
+                        new
+                        {
+                            CaseId = 8,
+                            VehicleId = 8,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 85.15m
+                        },
+                        new
+                        {
+                            CaseId = 9,
+                            VehicleId = 9,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 83.95m
+                        },
+                        new
+                        {
+                            CaseId = 10,
+                            VehicleId = 10,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 89.80m
+                        },
+                        new
+                        {
+                            CaseId = 11,
+                            VehicleId = 11,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 88.90m
+                        },
+                        new
+                        {
+                            CaseId = 12,
+                            VehicleId = 1,
+                            CaseRole = "Getaway",
+                            ConfidenceScore = 96.85m
+                        },
+                        new
+                        {
+                            CaseId = 13,
+                            VehicleId = 13,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 84.70m
+                        },
+                        new
+                        {
+                            CaseId = 14,
+                            VehicleId = 14,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 82.25m
+                        },
+                        new
+                        {
+                            CaseId = 15,
+                            VehicleId = 15,
+                            CaseRole = "Primary",
+                            ConfidenceScore = 90.55m
+                        });
+                });
+
             modelBuilder.Entity("EvidenceRelationship.API.Models.Location", b =>
                 {
                     b.Property<int>("LocationId")
@@ -209,9 +817,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                     b.Property<string>("Address")
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
-
-                    b.Property<int>("CaseId")
-                        .HasColumnType("int");
 
                     b.Property<decimal?>("Latitude")
                         .HasPrecision(9, 6)
@@ -230,8 +835,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
 
                     b.HasKey("LocationId");
 
-                    b.HasIndex("CaseId");
-
                     b.ToTable("Locations");
 
                     b.HasData(
@@ -239,7 +842,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 1,
                             Address = "412 Hillcrest Ave",
-                            CaseId = 1,
                             Latitude = 29.760421m,
                             Longitude = -95.369804m,
                             Name = "Hillcrest Pharmacy",
@@ -249,7 +851,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 2,
                             Address = "1200 Union St",
-                            CaseId = 2,
                             Latitude = 29.755500m,
                             Longitude = -95.362100m,
                             Name = "Central Transit Hub",
@@ -259,7 +860,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 3,
                             Address = "88 Dockside Rd",
-                            CaseId = 3,
                             Latitude = 29.732200m,
                             Longitude = -95.329900m,
                             Name = "Bayline Warehouse 7",
@@ -269,7 +869,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 4,
                             Address = "905 Maple Dr",
-                            CaseId = 4,
                             Latitude = 29.811200m,
                             Longitude = -95.401100m,
                             Name = "Maple ATM Plaza",
@@ -279,7 +878,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 5,
                             Address = "77 Oakridge Blvd",
-                            CaseId = 5,
                             Latitude = 29.702300m,
                             Longitude = -95.450800m,
                             Name = "Oakridge High Perimeter",
@@ -289,7 +887,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 6,
                             Address = "990 North Main",
-                            CaseId = 6,
                             Latitude = 29.821200m,
                             Longitude = -95.355200m,
                             Name = "Northside Care Pharmacy",
@@ -299,7 +896,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 7,
                             Address = "450 Beltway S",
-                            CaseId = 7,
                             Latitude = 29.665200m,
                             Longitude = -95.322200m,
                             Name = "Interstate Lot C",
@@ -309,7 +905,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 8,
                             Address = "33 Lantern Row",
-                            CaseId = 8,
                             Latitude = 29.748500m,
                             Longitude = -95.358700m,
                             Name = "Riverwalk Night District",
@@ -319,7 +914,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 9,
                             Address = "610 Fulton St",
-                            CaseId = 9,
                             Latitude = 29.773600m,
                             Longitude = -95.347500m,
                             Name = "Fulton Auto Center",
@@ -329,7 +923,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 10,
                             Address = "1401 Cargo Way",
-                            CaseId = 10,
                             Latitude = 29.690200m,
                             Longitude = -95.280300m,
                             Name = "Eastline Salvage Yard",
@@ -339,7 +932,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 11,
                             Address = "1990 I-45 Service Rd",
-                            CaseId = 11,
                             Latitude = 29.842100m,
                             Longitude = -95.374300m,
                             Name = "North Fuel Stop",
@@ -349,7 +941,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 12,
                             Address = "2400 Briar St",
-                            CaseId = 12,
                             Latitude = 29.739100m,
                             Longitude = -95.422900m,
                             Name = "West End Pharmacy",
@@ -359,7 +950,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 13,
                             Address = "501 Treasury Ln",
-                            CaseId = 13,
                             Latitude = 29.757700m,
                             Longitude = -95.365200m,
                             Name = "Civic Payroll Office",
@@ -369,7 +959,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 14,
                             Address = "275 Code Ave",
-                            CaseId = 14,
                             Latitude = 29.742200m,
                             Longitude = -95.390700m,
                             Name = "Midtown Co-Work Suite",
@@ -379,7 +968,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             LocationId = 15,
                             Address = "1 Harbor Point",
-                            CaseId = 15,
                             Latitude = 29.715400m,
                             Longitude = -95.267600m,
                             Name = "Port Gate 4",
@@ -398,9 +986,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                     b.Property<string>("Alias")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
-
-                    b.Property<int>("CaseId")
-                        .HasColumnType("int");
 
                     b.Property<DateOnly?>("DateOfBirth")
                         .HasColumnType("date");
@@ -424,8 +1009,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
 
                     b.HasKey("PersonId");
 
-                    b.HasIndex("CaseId");
-
                     b.ToTable("Persons");
 
                     b.HasData(
@@ -433,7 +1016,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 1,
                             Alias = "Lockpick",
-                            CaseId = 1,
                             DateOfBirth = new DateOnly(1991, 4, 13),
                             FirstName = "Darius",
                             GovernmentId = "TX-491-22-7781",
@@ -444,7 +1026,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 2,
                             Alias = "CrowdFox",
-                            CaseId = 2,
                             DateOfBirth = new DateOnly(1994, 8, 9),
                             FirstName = "Elena",
                             GovernmentId = "TX-332-54-9103",
@@ -455,7 +1036,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 3,
                             Alias = "Copper Jack",
-                            CaseId = 3,
                             DateOfBirth = new DateOnly(1988, 2, 20),
                             FirstName = "Mason",
                             GovernmentId = "TX-774-10-2674",
@@ -466,7 +1046,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 4,
                             Alias = "Patch",
-                            CaseId = 4,
                             DateOfBirth = new DateOnly(1990, 12, 17),
                             FirstName = "Priya",
                             GovernmentId = "TX-668-08-5145",
@@ -477,7 +1056,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 5,
                             Alias = "Coach",
-                            CaseId = 5,
                             DateOfBirth = new DateOnly(1986, 11, 2),
                             FirstName = "Troy",
                             GovernmentId = "TX-510-90-6112",
@@ -488,7 +1066,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 6,
                             Alias = "Rear Door",
-                            CaseId = 6,
                             DateOfBirth = new DateOnly(1992, 6, 27),
                             FirstName = "Kellan",
                             GovernmentId = "TX-918-33-2004",
@@ -499,7 +1076,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 7,
                             Alias = "Tow Queen",
-                            CaseId = 7,
                             DateOfBirth = new DateOnly(1989, 9, 4),
                             FirstName = "Renee",
                             GovernmentId = "TX-204-73-9910",
@@ -510,7 +1086,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 8,
                             Alias = "Runner J",
-                            CaseId = 8,
                             DateOfBirth = new DateOnly(1998, 1, 12),
                             FirstName = "Jalen",
                             GovernmentId = "TX-602-71-1448",
@@ -521,7 +1096,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 9,
                             Alias = "Spark",
-                            CaseId = 9,
                             DateOfBirth = new DateOnly(1987, 7, 5),
                             FirstName = "Noah",
                             GovernmentId = "TX-720-66-4330",
@@ -532,7 +1106,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 10,
                             Alias = "VIN Doc",
-                            CaseId = 10,
                             DateOfBirth = new DateOnly(1985, 3, 14),
                             FirstName = "Brent",
                             GovernmentId = "TX-310-77-8820",
@@ -543,7 +1116,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 11,
                             Alias = "PumpGhost",
-                            CaseId = 11,
                             DateOfBirth = new DateOnly(1993, 5, 30),
                             FirstName = "Sofia",
                             GovernmentId = "TX-808-20-7406",
@@ -554,7 +1126,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 12,
                             Alias = "Alley Key",
-                            CaseId = 12,
                             DateOfBirth = new DateOnly(1991, 10, 18),
                             FirstName = "Mikhail",
                             GovernmentId = "TX-453-21-6613",
@@ -565,7 +1136,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 13,
                             Alias = "Ledger",
-                            CaseId = 13,
                             DateOfBirth = new DateOnly(1988, 4, 22),
                             FirstName = "Dana",
                             GovernmentId = "TX-167-49-5201",
@@ -576,7 +1146,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 14,
                             Alias = "Cipher",
-                            CaseId = 14,
                             DateOfBirth = new DateOnly(1995, 2, 8),
                             FirstName = "Isaac",
                             GovernmentId = "TX-902-02-3399",
@@ -587,7 +1156,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PersonId = 15,
                             Alias = "Manifest",
-                            CaseId = 15,
                             DateOfBirth = new DateOnly(1990, 1, 25),
                             FirstName = "Leah",
                             GovernmentId = "TX-285-39-1108",
@@ -608,9 +1176,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("CaseId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Imei")
                         .HasMaxLength(25)
                         .HasColumnType("nvarchar(25)");
@@ -629,8 +1194,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
 
                     b.HasKey("PhoneId");
 
-                    b.HasIndex("CaseId");
-
                     b.ToTable("Phones");
 
                     b.HasData(
@@ -638,7 +1201,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 1,
                             Carrier = "MetroNet",
-                            CaseId = 1,
                             Imei = "356938035643809",
                             Imsi = "310150123450001",
                             IsBurner = true,
@@ -648,7 +1210,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 2,
                             Carrier = "MetroNet",
-                            CaseId = 2,
                             Imei = "353490067821194",
                             Imsi = "310150123450002",
                             IsBurner = true,
@@ -658,7 +1219,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 3,
                             Carrier = "AmeriCell",
-                            CaseId = 3,
                             Imei = "861181042775431",
                             Imsi = "310150123450003",
                             IsBurner = false,
@@ -668,7 +1228,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 4,
                             Carrier = "AmeriCell",
-                            CaseId = 4,
                             Imei = "356996104221578",
                             Imsi = "310150123450004",
                             IsBurner = true,
@@ -678,7 +1237,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 5,
                             Carrier = "SkyMobile",
-                            CaseId = 5,
                             Imei = "354120090045672",
                             Imsi = "310150123450005",
                             IsBurner = true,
@@ -688,7 +1246,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 6,
                             Carrier = "MetroNet",
-                            CaseId = 6,
                             Imei = "356938035643809",
                             Imsi = "310150123450006",
                             IsBurner = true,
@@ -698,7 +1255,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 7,
                             Carrier = "SkyMobile",
-                            CaseId = 7,
                             Imei = "353918051006314",
                             Imsi = "310150123450007",
                             IsBurner = false,
@@ -708,7 +1264,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 8,
                             Carrier = "MetroNet",
-                            CaseId = 8,
                             Imei = "353490067821194",
                             Imsi = "310150123450008",
                             IsBurner = true,
@@ -718,7 +1273,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 9,
                             Carrier = "AmeriCell",
-                            CaseId = 9,
                             Imei = "860924054199005",
                             Imsi = "310150123450009",
                             IsBurner = false,
@@ -728,7 +1282,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 10,
                             Carrier = "MetroNet",
-                            CaseId = 10,
                             Imei = "355764090223511",
                             Imsi = "310150123450010",
                             IsBurner = false,
@@ -738,7 +1291,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 11,
                             Carrier = "SkyMobile",
-                            CaseId = 11,
                             Imei = "353490061112507",
                             Imsi = "310150123450011",
                             IsBurner = true,
@@ -748,7 +1300,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 12,
                             Carrier = "MetroNet",
-                            CaseId = 12,
                             Imei = "356938035643809",
                             Imsi = "310150123450012",
                             IsBurner = true,
@@ -758,7 +1309,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 13,
                             Carrier = "AmeriCell",
-                            CaseId = 13,
                             Imei = "359875106023590",
                             Imsi = "310150123450013",
                             IsBurner = false,
@@ -768,7 +1318,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 14,
                             Carrier = "MetroNet",
-                            CaseId = 14,
                             Imei = "353490067821194",
                             Imsi = "310150123450014",
                             IsBurner = true,
@@ -778,7 +1327,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         {
                             PhoneId = 15,
                             Carrier = "SkyMobile",
-                            CaseId = 15,
                             Imei = "356789109921440",
                             Imsi = "310150123450015",
                             IsBurner = false,
@@ -1205,9 +1753,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VehicleId"));
 
-                    b.Property<int>("CaseId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Color")
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)");
@@ -1237,15 +1782,12 @@ namespace Sherlock_IntelGraph_AI.Migrations
 
                     b.HasKey("VehicleId");
 
-                    b.HasIndex("CaseId");
-
                     b.ToTable("Vehicles");
 
                     b.HasData(
                         new
                         {
                             VehicleId = 1,
-                            CaseId = 1,
                             Color = "White",
                             IsStolen = false,
                             Make = "Ford",
@@ -1257,7 +1799,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 2,
-                            CaseId = 2,
                             Color = "Gray",
                             IsStolen = false,
                             Make = "Nissan",
@@ -1269,7 +1810,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 3,
-                            CaseId = 3,
                             Color = "Black",
                             IsStolen = true,
                             Make = "Jeep",
@@ -1281,7 +1821,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 4,
-                            CaseId = 4,
                             Color = "Blue",
                             IsStolen = false,
                             Make = "Toyota",
@@ -1293,7 +1832,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 5,
-                            CaseId = 5,
                             Color = "Black",
                             IsStolen = false,
                             Make = "Chevrolet",
@@ -1305,7 +1843,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 6,
-                            CaseId = 6,
                             Color = "White",
                             IsStolen = false,
                             Make = "Ford",
@@ -1317,7 +1854,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 7,
-                            CaseId = 7,
                             Color = "White",
                             IsStolen = false,
                             Make = "Ford",
@@ -1329,7 +1865,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 8,
-                            CaseId = 8,
                             Color = "Red",
                             IsStolen = false,
                             Make = "Honda",
@@ -1341,7 +1876,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 9,
-                            CaseId = 9,
                             Color = "Silver",
                             IsStolen = false,
                             Make = "GMC",
@@ -1353,7 +1887,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 10,
-                            CaseId = 10,
                             Color = "Black",
                             IsStolen = true,
                             Make = "Ram",
@@ -1365,7 +1898,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 11,
-                            CaseId = 11,
                             Color = "White",
                             IsStolen = false,
                             Make = "Nissan",
@@ -1377,7 +1909,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 12,
-                            CaseId = 12,
                             Color = "White",
                             IsStolen = false,
                             Make = "Ford",
@@ -1389,7 +1920,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 13,
-                            CaseId = 13,
                             Color = "Gray",
                             IsStolen = false,
                             Make = "Hyundai",
@@ -1401,7 +1931,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 14,
-                            CaseId = 14,
                             Color = "Black",
                             IsStolen = false,
                             Make = "Honda",
@@ -1413,7 +1942,6 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         new
                         {
                             VehicleId = 15,
-                            CaseId = 15,
                             Color = "Blue",
                             IsStolen = false,
                             Make = "Peterbilt",
@@ -1424,37 +1952,88 @@ namespace Sherlock_IntelGraph_AI.Migrations
                         });
                 });
 
-            modelBuilder.Entity("EvidenceRelationship.API.Models.Location", b =>
+            modelBuilder.Entity("EvidenceRelationship.API.Models.CaseLocation", b =>
                 {
                     b.HasOne("EvidenceRelationship.API.Models.Case", "Case")
-                        .WithMany("Locations")
+                        .WithMany("CaseLocations")
                         .HasForeignKey("CaseId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("FK_CaseLocations_Cases_CaseId");
+
+                    b.HasOne("EvidenceRelationship.API.Models.Location", "Location")
+                        .WithMany("CaseLocations")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_CaseLocations_Locations_LocationId");
 
                     b.Navigation("Case");
+
+                    b.Navigation("Location");
                 });
 
-            modelBuilder.Entity("EvidenceRelationship.API.Models.Person", b =>
+            modelBuilder.Entity("EvidenceRelationship.API.Models.CasePerson", b =>
                 {
                     b.HasOne("EvidenceRelationship.API.Models.Case", "Case")
-                        .WithMany("Persons")
+                        .WithMany("CasePersons")
                         .HasForeignKey("CaseId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("FK_CasePersons_Cases_CaseId");
+
+                    b.HasOne("EvidenceRelationship.API.Models.Person", "Person")
+                        .WithMany("CasePersons")
+                        .HasForeignKey("PersonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_CasePersons_Persons_PersonId");
 
                     b.Navigation("Case");
+
+                    b.Navigation("Person");
                 });
 
-            modelBuilder.Entity("EvidenceRelationship.API.Models.Phone", b =>
+            modelBuilder.Entity("EvidenceRelationship.API.Models.CasePhone", b =>
                 {
                     b.HasOne("EvidenceRelationship.API.Models.Case", "Case")
-                        .WithMany("Phones")
+                        .WithMany("CasePhones")
                         .HasForeignKey("CaseId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("FK_CasePhones_Cases_CaseId");
+
+                    b.HasOne("EvidenceRelationship.API.Models.Phone", "Phone")
+                        .WithMany("CasePhones")
+                        .HasForeignKey("PhoneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_CasePhones_Phones_PhoneId");
 
                     b.Navigation("Case");
+
+                    b.Navigation("Phone");
+                });
+
+            modelBuilder.Entity("EvidenceRelationship.API.Models.CaseVehicle", b =>
+                {
+                    b.HasOne("EvidenceRelationship.API.Models.Case", "Case")
+                        .WithMany("CaseVehicles")
+                        .HasForeignKey("CaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_CaseVehicles_Cases_CaseId");
+
+                    b.HasOne("EvidenceRelationship.API.Models.Vehicle", "Vehicle")
+                        .WithMany("CaseVehicles")
+                        .HasForeignKey("VehicleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_CaseVehicles_Vehicles_VehicleId");
+
+                    b.Navigation("Case");
+
+                    b.Navigation("Vehicle");
                 });
 
             modelBuilder.Entity("EvidenceRelationship.API.Models.Relationship", b =>
@@ -1524,32 +2103,23 @@ namespace Sherlock_IntelGraph_AI.Migrations
                     b.Navigation("TargetVehicle");
                 });
 
-            modelBuilder.Entity("EvidenceRelationship.API.Models.Vehicle", b =>
-                {
-                    b.HasOne("EvidenceRelationship.API.Models.Case", "Case")
-                        .WithMany("Vehicles")
-                        .HasForeignKey("CaseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Case");
-                });
-
             modelBuilder.Entity("EvidenceRelationship.API.Models.Case", b =>
                 {
-                    b.Navigation("Locations");
+                    b.Navigation("CaseLocations");
 
-                    b.Navigation("Persons");
+                    b.Navigation("CasePersons");
 
-                    b.Navigation("Phones");
+                    b.Navigation("CasePhones");
+
+                    b.Navigation("CaseVehicles");
 
                     b.Navigation("Relationships");
-
-                    b.Navigation("Vehicles");
                 });
 
             modelBuilder.Entity("EvidenceRelationship.API.Models.Location", b =>
                 {
+                    b.Navigation("CaseLocations");
+
                     b.Navigation("SourceRelationships");
 
                     b.Navigation("TargetRelationships");
@@ -1557,6 +2127,8 @@ namespace Sherlock_IntelGraph_AI.Migrations
 
             modelBuilder.Entity("EvidenceRelationship.API.Models.Person", b =>
                 {
+                    b.Navigation("CasePersons");
+
                     b.Navigation("SourceRelationships");
 
                     b.Navigation("TargetRelationships");
@@ -1564,6 +2136,8 @@ namespace Sherlock_IntelGraph_AI.Migrations
 
             modelBuilder.Entity("EvidenceRelationship.API.Models.Phone", b =>
                 {
+                    b.Navigation("CasePhones");
+
                     b.Navigation("SourceRelationships");
 
                     b.Navigation("TargetRelationships");
@@ -1571,6 +2145,8 @@ namespace Sherlock_IntelGraph_AI.Migrations
 
             modelBuilder.Entity("EvidenceRelationship.API.Models.Vehicle", b =>
                 {
+                    b.Navigation("CaseVehicles");
+
                     b.Navigation("SourceRelationships");
 
                     b.Navigation("TargetRelationships");

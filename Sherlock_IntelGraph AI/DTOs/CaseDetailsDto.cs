@@ -9,16 +9,19 @@ public sealed class CaseDetailsDto
     public string? Status { get; init; }
     public DateTime OpenedOn { get; init; }
     public DateTime? ClosedOn { get; init; }
-    public IReadOnlyList<SuspectDto> Suspects { get; init; } = [];
-    public IReadOnlyList<VehicleDto> Vehicles { get; init; } = [];
-    public IReadOnlyList<PhoneDto> Phones { get; init; } = [];
-    public IReadOnlyList<LocationDto> Locations { get; init; } = [];
+    public IReadOnlyList<CasePersonDto> Persons { get; init; } = [];
+    public IReadOnlyList<CaseVehicleDto> Vehicles { get; init; } = [];
+    public IReadOnlyList<CasePhoneDto> Phones { get; init; } = [];
+    public IReadOnlyList<CaseLocationDto> Locations { get; init; } = [];
     public IReadOnlyList<EvidenceDto> Evidence { get; init; } = [];
 }
 
-public sealed class SuspectDto
+public sealed class CasePersonDto
 {
+    public int CaseId { get; init; }
     public int PersonId { get; init; }
+    public string CaseRole { get; init; } = string.Empty;
+    public decimal ConfidenceScore { get; init; }
     public string FirstName { get; init; } = string.Empty;
     public string LastName { get; init; } = string.Empty;
     public string? Alias { get; init; }
@@ -27,9 +30,12 @@ public sealed class SuspectDto
     public bool IsPersonOfInterest { get; init; }
 }
 
-public sealed class VehicleDto
+public sealed class CaseVehicleDto
 {
+    public int CaseId { get; init; }
     public int VehicleId { get; init; }
+    public string CaseRole { get; init; } = string.Empty;
+    public decimal ConfidenceScore { get; init; }
     public string PlateNumber { get; init; } = string.Empty;
     public string? Vin { get; init; }
     public string? Make { get; init; }
@@ -39,9 +45,12 @@ public sealed class VehicleDto
     public bool IsStolen { get; init; }
 }
 
-public sealed class PhoneDto
+public sealed class CasePhoneDto
 {
+    public int CaseId { get; init; }
     public int PhoneId { get; init; }
+    public string CaseRole { get; init; } = string.Empty;
+    public decimal ConfidenceScore { get; init; }
     public string PhoneNumber { get; init; } = string.Empty;
     public string? Imei { get; init; }
     public string? Imsi { get; init; }
@@ -49,9 +58,12 @@ public sealed class PhoneDto
     public bool IsBurner { get; init; }
 }
 
-public sealed class LocationDto
+public sealed class CaseLocationDto
 {
+    public int CaseId { get; init; }
     public int LocationId { get; init; }
+    public string CaseRole { get; init; } = string.Empty;
+    public decimal ConfidenceScore { get; init; }
     public string? Name { get; init; }
     public string? Address { get; init; }
     public decimal? Latitude { get; init; }

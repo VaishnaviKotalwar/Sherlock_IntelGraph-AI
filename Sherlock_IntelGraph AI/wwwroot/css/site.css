@@ -19,6 +19,40 @@ html {
 
 body {
   margin-bottom: 60px;
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+.app-navbar {
+  background: #ffffff;
+}
+
+.app-logo-placeholder {
+  width: 2rem;
+  height: 2rem;
+  border-radius: .5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7f1ff;
+  color: #0d6efd;
+}
+
+.app-navbar .navbar-brand {
+  color: #1f2937;
+}
+
+.app-navbar .nav-link {
+  color: #4b5563;
+  font-weight: 500;
+  border-radius: .5rem;
+  padding: .45rem .75rem;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+  background: #e7f1ff;
+  color: #0d6efd;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -28,4 +62,45 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+.dashboard-shell {
+  background: #f8f9fc;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.dashboard-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.dashboard-nav a {
+  text-decoration: none;
+  color: #495057;
+  font-weight: 500;
+  padding: .375rem .625rem;
+  border-radius: .5rem;
+}
+
+.dashboard-nav a.active,
+.dashboard-nav a:hover {
+  background: #e7f1ff;
+  color: #0d6efd;
+}
+
+.stat-card {
+  border-radius: .9rem;
+}
+
+.stat-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: .65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
 }

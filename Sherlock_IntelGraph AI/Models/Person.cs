@@ -10,9 +10,6 @@ public class Person
     public int PersonId { get; set; }
 
     [Required]
-    public int CaseId { get; set; }
-
-    [Required]
     [MaxLength(100)]
     [Column(TypeName = "nvarchar(100)")]
     public string FirstName { get; set; } = string.Empty;
@@ -35,8 +32,7 @@ public class Person
 
     public bool IsPersonOfInterest { get; set; }
 
-    [ForeignKey(nameof(CaseId))]
-    public Case Case { get; set; } = null!;
+    public ICollection<CasePerson> CasePersons { get; set; } = new List<CasePerson>();
 
     [InverseProperty(nameof(Relationship.SourcePerson))]
     public ICollection<Relationship> SourceRelationships { get; set; } = new List<Relationship>();

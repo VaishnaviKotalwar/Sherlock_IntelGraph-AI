@@ -10,9 +10,6 @@ public class Vehicle
     public int VehicleId { get; set; }
 
     [Required]
-    public int CaseId { get; set; }
-
-    [Required]
     [MaxLength(20)]
     [Column(TypeName = "nvarchar(20)")]
     public string PlateNumber { get; set; } = string.Empty;
@@ -38,8 +35,7 @@ public class Vehicle
 
     public bool IsStolen { get; set; }
 
-    [ForeignKey(nameof(CaseId))]
-    public Case Case { get; set; } = null!;
+    public ICollection<CaseVehicle> CaseVehicles { get; set; } = new List<CaseVehicle>();
 
     [InverseProperty(nameof(Relationship.SourceVehicle))]
     public ICollection<Relationship> SourceRelationships { get; set; } = new List<Relationship>();
