@@ -43,7 +43,7 @@
                             <a class="nav-link @(activePage == "RelationshipGraph" ? "active" : string.Empty)" href="#">Relationship Graph</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @(activePage == "AiSummary" ? "active" : string.Empty)" href="#">AI Summary</a>
+                            <a class="nav-link @((activePage == "AiInvestigationSummary" || activePage == "AiSummary") ? "active" : string.Empty)" href="#">AI Investigation Summary</a>
                         </li>
                     </ul>
                 </div>

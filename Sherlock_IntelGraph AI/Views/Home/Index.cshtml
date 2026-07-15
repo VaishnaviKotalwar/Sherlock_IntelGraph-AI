@@ -1,24 +1,14 @@
 ﻿@{
     ViewData["Title"] = "Investigation Dashboard";
+    ViewData["ActivePage"] = "Dashboard";
 }
 
 <div class="dashboard-shell py-3 py-md-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
-            <h1 class="h3 mb-1 fw-bold">Sherlock IntelGraph AI</h1>
+            <h1 class="h3 mb-1 fw-bold">Investigation Dashboard</h1>
             <p class="text-muted mb-0">AI-Powered Public Safety Investigation Dashboard</p>
         </div>
-        <div class="d-flex align-items-center gap-3 text-muted">
-            <span><i class="bi bi-person-badge me-1"></i>Officer</span>
-            <a class="text-decoration-none" href="#">Logout</a>
-        </div>
-    </div>
-
-    <div class="dashboard-nav mb-4">
-        <a href="#" class="active">Dashboard</a>
-        <a href="#">Cases</a>
-        <a href="#">Relationship Graph</a>
-        <a href="#">AI Investigation Summary</a>
     </div>
 
     <div class="row g-3 mb-4">
@@ -100,7 +90,7 @@
                             <td>John Carter</td>
                             <td class="text-end">
                                 <button class="btn btn-sm btn-outline-primary me-2">View</button>
-                                <button class="btn btn-sm btn-primary">Analyze</button>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#analysisModal">Analyze</button>
                             </td>
                         </tr>
                         <tr>
@@ -110,7 +100,7 @@
                             <td>David Ross</td>
                             <td class="text-end">
                                 <button class="btn btn-sm btn-outline-primary me-2">View</button>
-                                <button class="btn btn-sm btn-primary">Analyze</button>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#analysisModal">Analyze</button>
                             </td>
                         </tr>
                         <tr>
@@ -127,6 +117,45 @@
                 </table>
             </div>
         </div>
+
+<div class="modal fade" id="analysisModal" tabindex="-1" aria-labelledby="analysisModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-light">
+                <h2 class="modal-title h5 mb-0" id="analysisModalLabel">AI Analysis</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Relationship Found</th>
+                                <th class="text-end">Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Same Vehicle</td>
+                                <td class="text-end fw-semibold">100%</td>
+                            </tr>
+                            <tr>
+                                <td>Same Phone</td>
+                                <td class="text-end fw-semibold">100%</td>
+                            </tr>
+                            <tr>
+                                <td>Similar MO</td>
+                                <td class="text-end fw-semibold">94%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <hr />
+                <a href="#" class="btn btn-outline-primary">View Relationship Graph</a>
+            </div>
+        </div>
+    </div>
+</div>
     </div>
 
     <div class="card border-0 shadow-sm">

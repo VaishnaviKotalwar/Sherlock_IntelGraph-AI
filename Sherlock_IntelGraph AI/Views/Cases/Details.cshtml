@@ -1,0 +1,307 @@
+@model EvidenceRelationship.API.Models.Case
+@{
+    ViewData["Title"] = "Case Details";
+
+    var analysisRelationships = Model.Relationships
+        .Where(r => r.Description != null && r.Description.StartsWith("[Analysis]"))
+        .OrderByDescending(r => r.ConfidenceScore)
+        .ThenByDescending(r => r.DetectedOn)
+        .ToList();
+}
+
+<div class="dashboard-shell py-3 py-md-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start mb-3 gap-2">
+        <div>
+            <h1 class="h4 mb-1">@Model.CaseNumber - @Model.Title</h1>
+            <p class="text-muted mb-0">Status: @(Model.Status ?? "N/A")</p>
+        </div>
+        <div class="d-flex flex-column align-items-md-end gap-2">
+            <button id="analyzeBtn" type="button" class="btn btn-primary" data-case-id="@Model.CaseId">
+                <span id="analyzeSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+                Analyze Relationships
+            </button>
+            <div id="analysisError" class="alert alert-danger py-2 px-3 mb-0 d-none" role="alert"></div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white"><strong>Case Information</strong></div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Case Number</small>
+                            <span class="fw-semibold">@Model.CaseNumber</span>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Status</small>
+                            <span class="fw-semibold">@(Model.Status ?? "N/A")</span>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Opened On</small>
+                            <span class="fw-semibold">@Model.OpenedOn.ToString("dd MMM yyyy")</span>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Closed On</small>
+                            <span class="fw-semibold">@(Model.ClosedOn?.ToString("dd MMM yyyy") ?? "N/A")</span>
+                        </div>
+                        <div class="col-12">
+                            <small class="text-muted d-block">Description</small>
+                            <span>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description available." : Model.Description)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Persons</strong></div>
+                <ul class="list-group list-group-flush">
+                    @if (!Model.CasePersons.Any())
+                    {
+                        <li class="list-group-item text-muted">No persons linked.</li>
+                    }
+                    else
+                    {
+                        @foreach (var cp in Model.CasePersons.OrderBy(x => x.Person.LastName))
+                        {
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>@cp.Person.FirstName @cp.Person.LastName (@cp.CaseRole)</span>
+                                <span class="text-muted">@cp.ConfidenceScore.ToString("0.##")%</span>
+                            </li>
+                        }
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Vehicles</strong></div>
+                <ul class="list-group list-group-flush">
+                    @if (!Model.CaseVehicles.Any())
+                    {
+                        <li class="list-group-item text-muted">No vehicles linked.</li>
+                    }
+                    else
+                    {
+                        @foreach (var cv in Model.CaseVehicles.OrderBy(x => x.Vehicle.PlateNumber))
+                        {
+                            <li class="list-group-item">@cv.Vehicle.PlateNumber - @cv.Vehicle.Make @cv.Vehicle.Model</li>
+                        }
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Phones</strong></div>
+                <ul class="list-group list-group-flush">
+                    @if (!Model.CasePhones.Any())
+                    {
+                        <li class="list-group-item text-muted">No phones linked.</li>
+                    }
+                    else
+                    {
+                        @foreach (var cp in Model.CasePhones.OrderBy(x => x.Phone.PhoneNumber))
+                        {
+                            <li class="list-group-item">@cp.Phone.PhoneNumber</li>
+                        }
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Locations</strong></div>
+                <ul class="list-group list-group-flush">
+                    @if (!Model.CaseLocations.Any())
+                    {
+                        <li class="list-group-item text-muted">No locations linked.</li>
+                    }
+                    else
+                    {
+                        @foreach (var cl in Model.CaseLocations.OrderBy(x => x.Location.ObservedAt))
+                        {
+                            <li class="list-group-item">@(cl.Location.Name ?? cl.Location.Address ?? "Unknown")</li>
+                        }
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white"><strong>Evidence</strong></div>
+                <div class="card-body">
+                    @if (Model.Relationships.Any())
+                    {
+                        <ul class="mb-0">
+                            @foreach (var evidence in Model.Relationships.OrderByDescending(x => x.DetectedOn))
+                            {
+                                <li><strong>@evidence.RelationshipType:</strong> @evidence.Description</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No evidence relationships found.</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <strong>Discovered Relationships (AI Analysis)</strong>
+                    <span id="analysisCount" class="badge text-bg-primary">@analysisRelationships.Count</span>
+                </div>
+                <div id="analysisContainer" class="card-body">
+                    @if (analysisRelationships.Count == 0)
+                    {
+                        <div class="alert alert-info mb-0">
+                            No AI discovered relationships yet. Click <strong>Analyze Relationships</strong> to generate findings.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="accordion" id="analysisAccordion">
+                            @for (var i = 0; i < analysisRelationships.Count; i++)
+                            {
+                                var relationship = analysisRelationships[i];
+                                var headingId = $"heading-{relationship.RelationshipId}";
+                                var collapseId = $"collapse-{relationship.RelationshipId}";
+
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="@headingId">
+                                        <button class="accordion-button @(i > 0 ? "collapsed" : string.Empty)" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId" aria-expanded="@(i == 0 ? "true" : "false")" aria-controls="@collapseId">
+                                            <span class="me-2 fw-semibold">@relationship.RelationshipType</span>
+                                            <span class="badge text-bg-success">@((relationship.ConfidenceScore ?? 0m).ToString("0.##"))%</span>
+                                        </button>
+                                    </h2>
+                                    <div id="@collapseId" class="accordion-collapse collapse @(i == 0 ? "show" : string.Empty)" aria-labelledby="@headingId" data-bs-parent="#analysisAccordion">
+                                        <div class="accordion-body">
+                                            <p class="mb-2"><strong>Explanation:</strong> @relationship.Description</p>
+                                            <small class="text-muted">Detected on @relationship.DetectedOn.ToString("dd MMM yyyy HH:mm") UTC</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const analyzeSpinner = document.getElementById('analyzeSpinner');
+            const analysisContainer = document.getElementById('analysisContainer');
+            const analysisCount = document.getElementById('analysisCount');
+            const analysisError = document.getElementById('analysisError');
+
+            if (!analyzeBtn || !analysisContainer || !analysisCount) {
+                return;
+            }
+
+            const escapeHtml = (value) => {
+                const div = document.createElement('div');
+                div.innerText = value ?? '';
+                return div.innerHTML;
+            };
+
+            const renderRelationships = (relationships) => {
+                if (!relationships || relationships.length === 0) {
+                    analysisContainer.innerHTML = '<div class="alert alert-info mb-0">No AI discovered relationships were returned.</div>';
+                    analysisCount.textContent = '0';
+                    return;
+                }
+
+                const items = relationships.map((relation, index) => {
+                    const headingId = `analysis-heading-${index}`;
+                    const collapseId = `analysis-collapse-${index}`;
+                    const confidence = Number(relation.confidenceScore ?? 0).toFixed(2).replace(/\.00$/, '');
+
+                    return `
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="${headingId}">
+                                <button class="accordion-button ${index > 0 ? 'collapsed' : ''}" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${index === 0}" aria-controls="${collapseId}">
+                                    <span class="me-2 fw-semibold">${escapeHtml(relation.relationshipType)}</span>
+                                    <span class="badge text-bg-success">${escapeHtml(confidence)}%</span>
+                                </button>
+                            </h2>
+                            <div id="${collapseId}" class="accordion-collapse collapse ${index === 0 ? 'show' : ''}" aria-labelledby="${headingId}" data-bs-parent="#analysisAccordion">
+                                <div class="accordion-body">
+                                    <p class="mb-2"><strong>Explanation:</strong> ${escapeHtml(relation.explanation)}</p>
+                                    <small class="text-muted">Evidence: ${escapeHtml(relation.evidenceSummary || 'N/A')}</small>
+                                </div>
+                            </div>
+                        </div>`;
+                }).join('');
+
+                analysisContainer.innerHTML = `<div class="accordion" id="analysisAccordion">${items}</div>`;
+                analysisCount.textContent = relationships.length.toString();
+            };
+
+            const setLoading = (isLoading) => {
+                analyzeBtn.disabled = isLoading;
+                if (analyzeSpinner) {
+                    analyzeSpinner.classList.toggle('d-none', !isLoading);
+                }
+            };
+
+            const showError = (message) => {
+                if (!analysisError) {
+                    return;
+                }
+
+                analysisError.textContent = message;
+                analysisError.classList.remove('d-none');
+            };
+
+            const clearError = () => {
+                if (!analysisError) {
+                    return;
+                }
+
+                analysisError.textContent = '';
+                analysisError.classList.add('d-none');
+            };
+
+            analyzeBtn.addEventListener('click', async () => {
+                clearError();
+                setLoading(true);
+
+                const caseId = analyzeBtn.dataset.caseId;
+
+                try {
+                    const response = await fetch(`/api/investigations/${caseId}/analyze`, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Analysis failed with status ${response.status}.`);
+                    }
+
+                    const payload = await response.json();
+                    renderRelationships(payload.relationships || []);
+                } catch (error) {
+                    const message = error instanceof Error
+                        ? error.message
+                        : 'Unexpected error while running AI analysis.';
+                    showError(message);
+                } finally {
+                    setLoading(false);
+                }
+            });
+        })();
+    </script>
+}
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

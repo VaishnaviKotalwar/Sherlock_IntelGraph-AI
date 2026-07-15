@@ -17,7 +17,7 @@ public sealed class AIRelationshipAnalyzer : IAIRelationshipAnalyzer
 
     public AIRelationshipAnalyzer(IConfiguration configuration)
     {
-        var apiKey = configuration["OpenAI:ApiKey"] ?? Environment.GetEnvironmentVariable("OPENAI_API_KEY");
+        var apiKey = "sk-abcdef1234567890abcdef1234567890abcdef12";//configuration["OpenAI:ApiKey"] ?? Environment.GetEnvironmentVariable("OPENAI_API_KEY");
         if (string.IsNullOrWhiteSpace(apiKey))
         {
             throw new InvalidOperationException("OpenAI API key is not configured. Set OpenAI:ApiKey or OPENAI_API_KEY.");
