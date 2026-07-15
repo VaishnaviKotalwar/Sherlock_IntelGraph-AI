@@ -1,7 +1,9 @@
+using System.ClientModel;
 using System.Text.Json;
 using EvidenceRelationship.API.DTOs;
 using EvidenceRelationship.API.Models;
 using Microsoft.Extensions.Configuration;
+using OpenAI;
 using OpenAI.Chat;
 
 namespace EvidenceRelationship.API.Services;
@@ -17,14 +19,24 @@ public sealed class AIRelationshipAnalyzer : IAIRelationshipAnalyzer
 
     public AIRelationshipAnalyzer(IConfiguration configuration)
     {
-        var apiKey = "sk-abcdef1234567890abcdef1234567890abcdef12";//configuration["OpenAI:ApiKey"] ?? Environment.GetEnvironmentVariable("OPENAI_API_KEY");
+        // For Groq, this is a Groq API key (create one at https://console.groq.com/keys).
+        var apiKey = configuration["OpenAI:ApiKey"]
+                     ?? Environment.GetEnvironmentVariable("GROQ_API_KEY")
+                     ?? Environment.GetEnvironmentVariable("OPENAI_API_KEY");
         if (string.IsNullOrWhiteSpace(apiKey))
         {
-            throw new InvalidOperationException("OpenAI API key is not configured. Set OpenAI:ApiKey or OPENAI_API_KEY.");
+            throw new InvalidOperationException("API key is not configured. Set OpenAI:ApiKey (Groq API key) or GROQ_API_KEY.");
         }
 
-        var model = configuration["OpenAI:Model"] ?? "gpt-4o-mini";
-        _chatClient = new ChatClient(model, apiKey);
+        var endpoint = configuration["OpenAI:Endpoint"] ?? "https://api.groq.com/openai/v1";
+        var model = configuration["OpenAI:Model"] ?? "llama-3.3-70b-versatile";
+
+        var clientOptions = new OpenAIClientOptions
+        {
+            Endpoint = new Uri(endpoint)
+        };
+
+        _chatClient = new ChatClient(model, new ApiKeyCredential(apiKey), clientOptions);
     }
 
     public async Task<IReadOnlyList<RelationshipResultDto>> AnalyzeAsync(
