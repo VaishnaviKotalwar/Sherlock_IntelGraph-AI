@@ -1,0 +1,453 @@
+@{
+    ViewData["Title"] = "Relationship Graph";
+}
+
+<div class="py-3 py-md-4 relationship-graph-page">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h3 mb-0">Relationship Graph</h1>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <label for="caseNumberInput" class="form-label fw-semibold">Case Number</label>
+                    <input id="caseNumberInput"
+                           type="text"
+                           class="form-control"
+                           placeholder="PSJ-2025-0015 or 15"
+                           autocomplete="off" />
+                </div>
+                <div class="col-12 col-md-auto">
+                    <button id="loadGraphBtn" type="button" class="btn btn-primary w-100">
+                        <i class="bi bi-diagram-3 me-1"></i>Load Graph
+                    </button>
+                </div>
+                <div class="col-12 col-md-auto d-flex align-items-center">
+                    <div id="graphLoading" class="spinner-border spinner-border-sm text-primary d-none" role="status" aria-hidden="true"></div>
+                    <span class="ms-2 small text-muted">Loading graph data</span>
+                </div>
+                <div class="col-12">
+                    <div id="graphStatus" class="small text-muted"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-semibold">Legend</div>
+        <div class="card-body">
+            <div class="row g-2">
+                <div class="col-6 col-md-4 col-lg-2"><span class="legend-dot" style="background:#1F77B4"></span> Case</div>
+                <div class="col-6 col-md-4 col-lg-2"><span class="legend-dot" style="background:#2CA02C"></span> Person</div>
+                <div class="col-6 col-md-4 col-lg-2"><span class="legend-dot" style="background:#FF7F0E"></span> Vehicle</div>
+                <div class="col-6 col-md-4 col-lg-2"><span class="legend-dot" style="background:#9467BD"></span> Phone</div>
+                <div class="col-6 col-md-4 col-lg-2"><span class="legend-dot" style="background:#D62728"></span> Location</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-xl-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white fw-semibold">Graph</div>
+                <div class="card-body p-0">
+                    <div id="graphContainer" class="graph-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white fw-semibold">Selected Node Details</div>
+                <div class="card-body d-flex flex-column">
+                    <dl class="row mb-3">
+                        <dt class="col-5 text-muted">Entity Type</dt>
+                        <dd class="col-7 mb-2" id="detailType">-</dd>
+
+                        <dt class="col-5 text-muted">Entity Name</dt>
+                        <dd class="col-7 mb-2" id="detailName">-</dd>
+
+                        <dt class="col-5 text-muted">Connected Cases</dt>
+                        <dd class="col-7 mb-2" id="detailCases">-</dd>
+
+                        <dt class="col-5 text-muted">Relationship Count</dt>
+                        <dd class="col-7 mb-2" id="detailRelationships">0</dd>
+
+                        <dt class="col-5 text-muted">Confidence</dt>
+                        <dd class="col-7 mb-2" id="detailConfidence">0%</dd>
+
+                        <dt class="col-5 text-muted">Relationship Type</dt>
+                        <dd class="col-7 mb-2" id="detailRelationshipType">-</dd>
+
+                        <dt class="col-5 text-muted">Explanation</dt>
+                        <dd class="col-7 mb-0" id="detailExplanation">-</dd>
+                    </dl>
+
+                    <div class="mt-auto d-grid gap-2 d-sm-flex">
+                        <a id="viewDetailsBtn" class="btn btn-outline-primary flex-fill disabled" href="#" aria-disabled="true">View Details</a>
+                        <button id="refreshGraphBtn" type="button" class="btn btn-secondary flex-fill">Refresh Graph</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .relationship-graph-page .legend-dot {
+        width: .8rem;
+        height: .8rem;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: .4rem;
+        vertical-align: middle;
+    }
+
+    .relationship-graph-page .graph-container {
+        width: 100%;
+        min-height: 720px;
+        background: linear-gradient(180deg, #fbfcfe 0%, #f4f7fb 100%);
+        border-radius: 0 0 .5rem .5rem;
+    }
+
+    @@media (max-width: 1199.98px) {
+        .relationship-graph-page .graph-container {
+            min-height: 560px;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+    <script>
+        (() => {
+            let cy = null;
+            let currentCaseId = null;
+            let currentGraph = null;
+
+            const caseNumberInput = document.getElementById('caseNumberInput');
+            const loadGraphBtn = document.getElementById('loadGraphBtn');
+            const refreshGraphBtn = document.getElementById('refreshGraphBtn');
+            const graphStatus = document.getElementById('graphStatus');
+            const graphLoading = document.getElementById('graphLoading');
+
+            const detailType = document.getElementById('detailType');
+            const detailName = document.getElementById('detailName');
+            const detailCases = document.getElementById('detailCases');
+            const detailRelationships = document.getElementById('detailRelationships');
+            const detailConfidence = document.getElementById('detailConfidence');
+            const detailRelationshipType = document.getElementById('detailRelationshipType');
+            const detailExplanation = document.getElementById('detailExplanation');
+            const viewDetailsBtn = document.getElementById('viewDetailsBtn');
+
+            function setStatus(message, isError = false) {
+                graphStatus.textContent = message;
+                graphStatus.classList.toggle('text-danger', isError);
+                graphStatus.classList.toggle('text-muted', !isError);
+            }
+
+            function setLoading(isLoading) {
+                graphLoading.classList.toggle('d-none', !isLoading);
+                loadGraphBtn.disabled = isLoading;
+                refreshGraphBtn.disabled = isLoading;
+            }
+
+            function tryGetCaseId(input) {
+                const trimmed = (input || '').trim();
+                if (!trimmed) {
+                    return null;
+                }
+
+                if (/^\d+$/.test(trimmed)) {
+                    return Number.parseInt(trimmed, 10);
+                }
+
+                const trailingDigits = trimmed.match(/(\d+)$/);
+                if (trailingDigits && trailingDigits[1]) {
+                    return Number.parseInt(trailingDigits[1], 10);
+                }
+
+                return null;
+            }
+
+            function toCytoscapeElements(graph) {
+                const nodes = (graph.nodes || []).map(node => ({
+                    data: {
+                        id: node.id,
+                        label: node.label,
+                        type: node.type,
+                        color: node.color
+                    }
+                }));
+
+                const edges = (graph.edges || []).map((edge, index) => ({
+                    data: {
+                        id: `edge-${index}`,
+                        source: edge.source,
+                        target: edge.target,
+                        label: edge.label,
+                        confidenceScore: edge.confidenceScore
+                    }
+                }));
+
+                return [...nodes, ...edges];
+            }
+
+            function resetDetails() {
+                detailType.textContent = '-';
+                detailName.textContent = '-';
+                detailCases.textContent = '-';
+                detailRelationships.textContent = '0';
+                detailConfidence.textContent = '0%';
+                detailRelationshipType.textContent = '-';
+                detailExplanation.textContent = '-';
+                viewDetailsBtn.classList.add('disabled');
+                viewDetailsBtn.setAttribute('aria-disabled', 'true');
+                viewDetailsBtn.setAttribute('href', '#');
+            }
+
+            function updateNodeDetails(node) {
+                if (!node) {
+                    resetDetails();
+                    return;
+                }
+
+                const nodeType = node.data('type') || '-';
+                const nodeLabel = node.data('label') || '-';
+
+                const connectedEdges = node.connectedEdges();
+                const relationshipCount = connectedEdges.length;
+
+                let maxConfidence = 0;
+                connectedEdges.forEach(edge => {
+                    const confidence = Number(edge.data('confidenceScore') || 0);
+                    if (confidence > maxConfidence) {
+                        maxConfidence = confidence;
+                    }
+                });
+
+                const caseLabels = new Set();
+                node.connectedNodes().forEach(connected => {
+                    if ((connected.data('type') || '').toLowerCase() === 'case') {
+                        caseLabels.add(connected.data('label'));
+                    }
+                });
+
+                if ((nodeType || '').toLowerCase() === 'case') {
+                    caseLabels.add(nodeLabel);
+                }
+
+                detailType.textContent = nodeType;
+                detailName.textContent = nodeLabel;
+                detailCases.textContent = caseLabels.size > 0 ? Array.from(caseLabels).join(', ') : '-';
+                detailRelationships.textContent = relationshipCount.toString();
+                detailConfidence.textContent = `${maxConfidence.toFixed(0)}%`;
+                detailRelationshipType.textContent = '-';
+                detailExplanation.textContent = '-';
+
+                const caseIdMatch = (node.data('id') || '').match(/^case:(\d+)$/i);
+                if (caseIdMatch && caseIdMatch[1]) {
+                    viewDetailsBtn.classList.remove('disabled');
+                    viewDetailsBtn.setAttribute('aria-disabled', 'false');
+                    viewDetailsBtn.setAttribute('href', `/Cases/Details/${caseIdMatch[1]}`);
+                }
+                else {
+                    viewDetailsBtn.classList.add('disabled');
+                    viewDetailsBtn.setAttribute('aria-disabled', 'true');
+                    viewDetailsBtn.setAttribute('href', '#');
+                }
+            }
+
+            function updateEdgeDetails(edge) {
+                if (!edge) {
+                    resetDetails();
+                    return;
+                }
+
+                const relationshipType = edge.data('label') || '-';
+                const confidence = Number(edge.data('confidenceScore') || 0);
+                const explanation = edge.data('explanation') || 'No explanation provided.';
+
+                detailType.textContent = 'Relationship';
+                detailName.textContent = relationshipType;
+                detailCases.textContent = '-';
+                detailRelationships.textContent = '1';
+                detailConfidence.textContent = `${confidence.toFixed(0)}%`;
+                detailRelationshipType.textContent = relationshipType;
+                detailExplanation.textContent = explanation;
+
+                viewDetailsBtn.classList.add('disabled');
+                viewDetailsBtn.setAttribute('aria-disabled', 'true');
+                viewDetailsBtn.setAttribute('href', '#');
+            }
+
+            function renderGraph(graph) {
+                if (cy) {
+                    cy.destroy();
+                }
+
+                const elements = toCytoscapeElements(graph);
+                cy = cytoscape({
+                    container: document.getElementById('graphContainer'),
+                    elements,
+                    style: [
+                        {
+                            selector: 'node',
+                            style: {
+                                'label': 'data(label)',
+                                'background-color': 'data(color)',
+                                'color': '#1f2937',
+                                'font-size': '10px',
+                                'min-zoomed-font-size': 8,
+                                'text-wrap': 'wrap',
+                                'text-max-width': '90px',
+                                'text-valign': 'bottom',
+                                'text-margin-y': '10px',
+                                'width': 28,
+                                'height': 28,
+                                'border-width': 2,
+                                'border-color': '#fff',
+                                'text-background-color': '#ffffff',
+                                'text-background-opacity': 0.8,
+                                'text-background-padding': '2px'
+                            }
+                        },
+                        {
+                            selector: 'node[type = "Case"]',
+                            style: {
+                                'width': 34,
+                                'height': 34,
+                                'font-size': '11px',
+                                'font-weight': 600,
+                                'text-max-width': '140px',
+                                'text-margin-y': '12px'
+                            }
+                        },
+                        {
+                            selector: 'edge',
+                            style: {
+                                'curve-style': 'bezier',
+                                'line-color': '#94a3b8',
+                                'target-arrow-color': '#94a3b8',
+                                'target-arrow-shape': 'triangle',
+                                'arrow-scale': 0.9,
+                                'width': 2,
+                                'label': 'data(label)',
+                                'font-size': '9px',
+                                'color': '#334155',
+                                'text-background-color': '#ffffff',
+                                'text-background-opacity': 0.9,
+                                'text-background-padding': '2px',
+                                'text-rotation': 'autorotate'
+                            }
+                        },
+                        {
+                            selector: ':selected',
+                            style: {
+                                'border-width': 4,
+                                'border-color': '#0d6efd'
+                            }
+                        }
+                    ],
+                    layout: {
+                        name: 'cose',
+                        animate: true,
+                        animationDuration: 500,
+                        fit: true,
+                        randomize: true,
+                        padding: 60,
+                        nodeRepulsion: 1200000,
+                        nodeOverlap: 120,
+                        idealEdgeLength: 140,
+                        edgeElasticity: 180,
+                        gravity: 0.25,
+                        numIter: 1800
+                    },
+                    userZoomingEnabled: true,
+                    userPanningEnabled: true,
+                    boxSelectionEnabled: false,
+                    wheelSensitivity: 0.2
+                });
+
+                cy.minZoom(0.35);
+                cy.maxZoom(2.5);
+
+                cy.on('tap', 'node', evt => updateNodeDetails(evt.target));
+                cy.on('tap', 'edge', evt => updateEdgeDetails(evt.target));
+                cy.on('tap', evt => {
+                    if (evt.target === cy) {
+                        resetDetails();
+                    }
+                });
+
+                resetDetails();
+            }
+
+            async function loadGraph() {
+                const parsedCaseId = tryGetCaseId(caseNumberInput.value);
+                if (!parsedCaseId || parsedCaseId <= 0) {
+                    setStatus('Enter a valid case number or numeric case id.', true);
+                    return;
+                }
+
+                currentCaseId = parsedCaseId;
+                setStatus('Loading graph...');
+                setLoading(true);
+
+                try {
+                    const response = await fetch(`/api/investigations/${encodeURIComponent(parsedCaseId)}/graph`, {
+                        method: 'GET',
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(response.status === 404
+                            ? 'Case not found for graph view.'
+                            : 'Unable to load relationship graph.');
+                    }
+
+                    const graph = await response.json();
+                    currentGraph = graph;
+                    renderGraph(graph);
+
+                    const nodeCount = (graph.nodes || []).length;
+                    const edgeCount = (graph.edges || []).length;
+                    setStatus(`Loaded ${nodeCount} nodes and ${edgeCount} relationships.`);
+                }
+                catch (error) {
+                    setStatus(error.message || 'Unexpected error while loading graph.', true);
+                }
+                finally {
+                    setLoading(false);
+                }
+            }
+
+            loadGraphBtn.addEventListener('click', loadGraph);
+            caseNumberInput.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    loadGraph();
+                }
+            });
+
+            refreshGraphBtn.addEventListener('click', () => {
+                if (!currentCaseId) {
+                    setStatus('Load a graph first, then refresh.', true);
+                    return;
+                }
+
+                if (!currentGraph) {
+                    loadGraph();
+                    return;
+                }
+
+                renderGraph(currentGraph);
+                setStatus('Graph refreshed.');
+            });
+
+            resetDetails();
+            setLoading(false);
+        })();
+    </script>
+}

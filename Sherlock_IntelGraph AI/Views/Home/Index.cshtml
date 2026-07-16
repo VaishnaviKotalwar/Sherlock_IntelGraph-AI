@@ -12,11 +12,6 @@
         [5] = "Ethan Clark"
     };
 
-    var totalCases = Model.Count;
-    var openCases = Model.Count(c => string.Equals(c.Status, "Open", StringComparison.OrdinalIgnoreCase));
-    var aiRelationships = Model.Sum(c => c.Relationships.Count);
-    var highRiskCases = Model.Count(c => c.Relationships.Count >= 3);
-
     var recentCases = Model.Take(5).ToList();
 }
 
@@ -25,61 +20,6 @@
         <div>
             <h1 class="h3 mb-1 fw-bold">Investigation Dashboard</h1>
             <p class="text-muted mb-0">AI-Powered Public Safety Investigation Dashboard</p>
-        </div>
-    </div>
-
-    <div class="row g-3 mb-4">
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="card stat-card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <div class="text-muted small text-uppercase">Total Cases</div>
-                            <div class="display-6 fw-semibold mb-0">@totalCases</div>
-                        </div>
-                        <span class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-folder2-open"></i></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="card stat-card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <div class="text-muted small text-uppercase">Open Cases</div>
-                            <div class="display-6 fw-semibold mb-0">@openCases</div>
-                        </div>
-                        <span class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-folder-check"></i></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="card stat-card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <div class="text-muted small text-uppercase">AI Relationships Found</div>
-                            <div class="display-6 fw-semibold mb-0">@aiRelationships</div>
-                        </div>
-                        <span class="stat-icon bg-success-subtle text-success"><i class="bi bi-diagram-3"></i></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="card stat-card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <div class="text-muted small text-uppercase">High Risk Cases</div>
-                            <div class="display-6 fw-semibold mb-0">@highRiskCases</div>
-                        </div>
-                        <span class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-exclamation-triangle"></i></span>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 

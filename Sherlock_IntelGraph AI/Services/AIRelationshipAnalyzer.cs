@@ -56,6 +56,7 @@ public sealed class AIRelationshipAnalyzer : IAIRelationshipAnalyzer
             }
 
             var result = await AnalyzePairAsync(sourceCase, candidateCase, cancellationToken);
+            if(!result.RelationshipType.Contains("Different MO"))
             results.Add(result);
         }
 

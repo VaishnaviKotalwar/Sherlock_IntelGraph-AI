@@ -97,6 +97,9 @@ public sealed class GraphService
                 continue;
             }
 
+            EnsureNodeExists(nodes, source);
+            EnsureNodeExists(nodes, target);
+
             edges.Add(new GraphEdgeDto
             {
                 Source = source,
@@ -119,6 +122,62 @@ public sealed class GraphService
         {
             nodes[node.Id] = node;
         }
+    }
+
+    private static void EnsureNodeExists(IDictionary<string, GraphNodeDto> nodes, string nodeId)
+    {
+        if (nodes.ContainsKey(nodeId))
+        {
+            return;
+        }
+
+        AddNode(nodes, CreateFallbackNode(nodeId));
+    }
+
+    private static GraphNodeDto CreateFallbackNode(string nodeId)
+    {
+        var parts = nodeId.Split(':', 2, StringSplitOptions.TrimEntries);
+        var typeKey = parts[0].ToLowerInvariant();
+        var entityId = parts.Length > 1 ? parts[1] : "Unknown";
+
+        return typeKey switch
+        {
+            "person" => new GraphNodeDto
+            {
+                Id = nodeId,
+                Label = $"Person {entityId}",
+                Type = "Person",
+                Color = "#2CA02C"
+            },
+            "vehicle" => new GraphNodeDto
+            {
+                Id = nodeId,
+                Label = $"Vehicle {entityId}",
+                Type = "Vehicle",
+                Color = "#FF7F0E"
+            },
+            "phone" => new GraphNodeDto
+            {
+                Id = nodeId,
+                Label = $"Phone {entityId}",
+                Type = "Phone",
+                Color = "#9467BD"
+            },
+            "location" => new GraphNodeDto
+            {
+                Id = nodeId,
+                Label = $"Location {entityId}",
+                Type = "Location",
+                Color = "#D62728"
+            },
+            _ => new GraphNodeDto
+            {
+                Id = nodeId,
+                Label = $"Entity {entityId}",
+                Type = "Unknown",
+                Color = "#6C757D"
+            }
+        };
     }
 
     private static string? ResolveNodeId(

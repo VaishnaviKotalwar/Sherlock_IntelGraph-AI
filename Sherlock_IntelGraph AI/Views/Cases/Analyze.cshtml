@@ -1,51 +1,125 @@
-@model EvidenceRelationship.API.DTOs.InvestigationAnalysisResponse
+@model EvidenceRelationship.API.DTOs.InvestigationSummaryViewModel
 @{
-    ViewData["Title"] = "AI Investigation Analysis";
+    ViewData["Title"] = "AI Investigation Summary";
+
+    var riskClass = Model.OverallRisk switch
+    {
+        "HIGH" => "text-danger",
+        "MEDIUM" => "text-warning",
+        _ => "text-success"
+    };
 }
 
 <div class="dashboard-shell py-3 py-md-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h4 mb-0">AI Analysis Results</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">AI Investigation Summary</h1>
         <a asp-action="Details" asp-route-id="@Model.SourceCaseId" class="btn btn-sm btn-outline-primary">Back to Case</a>
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white">
-            <strong>Source Case ID:</strong> @Model.SourceCaseId
-        </div>
+    <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
-            @if (Model.Relationships.Any())
-            {
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Target Case</th>
-                                <th>Relationship</th>
-                                <th>Confidence</th>
-                                <th>Explanation</th>
-                                <th>Evidence</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var relation in Model.Relationships.OrderByDescending(x => x.ConfidenceScore))
-                            {
-                                <tr>
-                                    <td>@relation.TargetCaseId</td>
-                                    <td>@relation.RelationshipType</td>
-                                    <td>@relation.ConfidenceScore.ToString("0.##")%</td>
-                                    <td>@relation.Explanation</td>
-                                    <td>@relation.EvidenceSummary</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="small text-muted">Case</div>
+                    <div class="fw-semibold">@Model.CaseNumber</div>
                 </div>
+                <div class="col-md-4">
+                    <div class="small text-muted">Status</div>
+                    <div class="fw-semibold">@Model.Status</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="small text-muted">Officer</div>
+                    <div class="fw-semibold">@Model.Officer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-muted">Overall Risk</div>
+                    <div class="display-6 fw-bold @riskClass">@Model.OverallRisk</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-muted">Overall Confidence</div>
+                    <div class="display-6 fw-bold">@Model.OverallConfidence.ToString("0.##")%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-semibold">AI Summary</div>
+        <div class="card-body">
+            <p class="mb-0">@Model.AiSummary</p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-semibold">Evidence Used</div>
+        <div class="card-body">
+            @if (Model.EvidenceUsed.Count == 0)
+            {
+                <div class="text-muted">No clear evidence markers were extracted.</div>
             }
             else
             {
-                <div class="alert alert-info mb-0">No AI relationships were returned for this case.</div>
+                <div class="row g-2">
+                    @foreach (var evidence in Model.EvidenceUsed)
+                    {
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="border rounded p-2 bg-light-subtle">
+                                <i class="bi bi-check2-circle text-success me-1"></i>@evidence
+                            </div>
+                        </div>
+                    }
+                </div>
             }
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-semibold">Connected Cases</div>
+        <div class="card-body">
+            @if (Model.ConnectedCases.Count == 0)
+            {
+                <div class="alert alert-info mb-0">No connected cases were found by AI analysis.</div>
+            }
+            else
+            {
+                <div class="row g-3">
+                    @foreach (var connected in Model.ConnectedCases)
+                    {
+                        <div class="col-12 col-lg-6">
+                            <div class="border rounded p-3 h-100">
+                                <div class="fw-semibold mb-2">@connected.CaseNumber</div>
+                                <div class="small text-muted">Confidence</div>
+                                <div class="fw-semibold mb-2">@connected.ConfidenceScore.ToString("0.##")%</div>
+                                <div class="small text-muted">Reason</div>
+                                <div>@connected.Reason</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-semibold">Suggested Next Action</div>
+        <div class="card-body">
+            <ul class="mb-0 ps-3">
+                @foreach (var action in Model.SuggestedNextActions)
+                {
+                    <li class="mb-1">@action</li>
+                }
+            </ul>
         </div>
     </div>
 </div>

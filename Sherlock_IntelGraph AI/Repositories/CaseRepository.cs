@@ -25,7 +25,9 @@ public sealed class CaseRepository : ICaseRepository
                 .ThenInclude(cp => cp.Phone)
             .Include(c => c.CaseLocations)
                 .ThenInclude(cl => cl.Location)
-            .Include(c => c.Relationships)
+            .Include(c => c.Relationships
+                .Where(r => !EF.Functions.Like(r.RelationshipType, "%Different MO%")))
+                
             .AsSplitQuery()
             .SingleOrDefaultAsync(c => c.CaseId == caseId, cancellationToken);
     }

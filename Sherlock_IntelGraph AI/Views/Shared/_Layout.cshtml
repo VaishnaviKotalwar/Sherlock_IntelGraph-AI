@@ -37,7 +37,7 @@
                             <a class="nav-link @(activePage == "Dashboard" ? "active" : string.Empty)" asp-area="" asp-controller="Home" asp-action="Index">Dashboard</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @(activePage == "Cases" ? "active" : string.Empty)" href="#">Cases</a>
+                            <a class="nav-link @(activePage == "Cases" ? "active" : string.Empty)" asp-area="" asp-controller="Cases" asp-action="Index">Cases</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @(activePage == "RelationshipGraph" ? "active" : string.Empty)" href="#">Relationship Graph</a>
