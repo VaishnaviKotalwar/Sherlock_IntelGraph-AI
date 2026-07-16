@@ -28,19 +28,13 @@ public class RelationshipGraphController : Controller
     [HttpGet]
     public async Task<ActionResult<GraphResponseDto>> LoadGraph(int caseId, CancellationToken cancellationToken)
     {
-        var investigationCase = await _caseRepository.GetGraphDataAsync(caseId, cancellationToken);
-        if (investigationCase is null)
+        var cases = await _caseRepository.GetAllCasesWithRelatedDataAsync(cancellationToken);
+        if (!cases.Any(c => c.CaseId == caseId))
         {
             return NotFound();
         }
 
-        var response = _graphService.BuildGraph(
-            investigationCase,
-            investigationCase.CasePersons.Select(cp => cp.Person).ToList(),
-            investigationCase.CaseVehicles.Select(cv => cv.Vehicle).ToList(),
-            investigationCase.CasePhones.Select(cp => cp.Phone).ToList(),
-            investigationCase.CaseLocations.Select(cl => cl.Location).ToList(),
-            investigationCase.Relationships.ToList());
+        var response = _graphService.BuildGraph(caseId, cases);
 
         return Json(response);
     }

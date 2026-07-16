@@ -1,77 +1,68 @@
+@model List<EvidenceRelationship.API.Models.Case>
 @{
     ViewData["Title"] = "AI Investigation Summary";
+    var searchQuery = ViewData["SearchQuery"] as string;
+    var hasSearched = !string.IsNullOrWhiteSpace(searchQuery);
 }
 
 <div class="py-3 py-md-4">
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
             <h1 class="h4 mb-3">AI Investigation Summary</h1>
-            <p class="text-muted mb-4">Select a case and generate AI summary asynchronously.</p>
+            <p class="text-muted mb-4">Search for a case by case number, title, or ID, then view its AI investigation summary.</p>
 
-            <div class="row g-3 align-items-end">
-                <div class="col-12 col-md-6 col-lg-4">
-                    <label for="caseId" class="form-label">Case ID</label>
-                    <input id="caseId" name="caseId" type="number" min="1" class="form-control" placeholder="15" />
+            <form asp-action="Index" method="get" class="row g-3 align-items-end">
+                <div class="col-12 col-md-6 col-lg-5">
+                    <label for="query" class="form-label">Search case</label>
+                    <input id="query" name="query" type="text" class="form-control" value="@searchQuery" placeholder="e.g. CASE-2024-015 or homicide" />
                 </div>
                 <div class="col-12 col-md-auto">
-                    <button id="generateSummaryBtn" type="button" class="btn btn-primary w-100">Generate Summary</button>
+                    <button type="submit" class="btn btn-primary w-100">Search</button>
                 </div>
-                <div class="col-12 col-md-auto d-flex align-items-center">
-                    <div id="summarySpinner" class="spinner-border spinner-border-sm text-primary d-none" role="status" aria-hidden="true"></div>
-                    <span class="ms-2 small text-muted">Generating summary...</span>
-                </div>
-            </div>
-            <div id="summaryStatus" class="small text-muted mt-3"></div>
+            </form>
         </div>
     </div>
 
-    <div id="summaryPanel" class="d-none">
-        <div class="card border-0 shadow-sm mb-3 bg-primary-subtle border border-primary-subtle">
-            <div class="card-header bg-transparent fw-semibold border-0">AI Generated Investigation Summary</div>
-            <div class="card-body pt-0">
-                <p id="aiSummaryText" class="mb-0 text-primary-emphasis"></p>
-            </div>
-        </div>
-
-        <div class="card border-0 shadow-sm mb-3">
-            <div class="card-header bg-white fw-semibold">Overall Confidence</div>
-            <div class="card-body">
-                <div class="d-flex justify-content-between small mb-1">
-                    <span>Confidence Score</span>
-                    <span id="overallConfidenceLabel" class="fw-semibold">0%</span>
-                </div>
-                <div class="progress" role="progressbar" aria-label="Overall confidence" aria-valuemin="0" aria-valuemax="100">
-                    <div id="overallConfidenceBar" class="progress-bar bg-primary" style="width:0%"></div>
-                </div>
-            </div>
-        </div>
-
+    @if (hasSearched)
+    {
         <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white fw-semibold">Connected Cases</div>
+            <div class="card-header bg-white fw-semibold">Search Results</div>
             <div class="card-body">
-                <div id="relationshipsEmpty" class="alert alert-info d-none mb-0">No connected cases were returned.</div>
-                <div id="relationshipsContainer" class="table-responsive d-none">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Target Case</th>
-                                <th>Relationship Type</th>
-                                <th style="min-width: 220px;">Relationship Confidence</th>
-                                <th>Explanation</th>
-                            </tr>
-                        </thead>
-                        <tbody id="relationshipsBody"></tbody>
-                    </table>
-                </div>
+                @if (Model.Count == 0)
+                {
+                    <div class="alert alert-info mb-0">No cases found matching "@searchQuery".</div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Case Number</th>
+                                    <th>Title</th>
+                                    <th>Status</th>
+                                    <th>Opened On</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var investigationCase in Model)
+                                {
+                                    <tr>
+                                        <td>@investigationCase.CaseNumber</td>
+                                        <td>@investigationCase.Title</td>
+                                        <td>@(string.IsNullOrWhiteSpace(investigationCase.Status) ? "Unknown" : investigationCase.Status)</td>
+                                        <td>@investigationCase.OpenedOn.ToString("yyyy-MM-dd")</td>
+                                        <td class="text-end">
+                                            <a asp-action="Details" asp-route-caseId="@investigationCase.CaseId" class="btn btn-sm btn-outline-primary">View Summary</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
             </div>
         </div>
-
-        <div class="card border-0 shadow-sm mt-3">
-            <div class="card-header bg-white fw-semibold">Investigation Timeline</div>
-            <div class="card-body timeline-shell">
-                <div id="timelineEmpty" class="alert alert-light border mb-0">Generate a summary to view timeline.</div>
-                <div class="accordion d-none" id="investigationTimeline"></div>
-            </div>
-        </div>
-    </div>
+    }
 </div>

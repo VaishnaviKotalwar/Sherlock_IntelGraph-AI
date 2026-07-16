@@ -20,12 +20,29 @@ public class AIInvestigationSummaryController : Controller
     }
 
     [HttpGet]
-    public IActionResult Index()
+    public async Task<IActionResult> Index(string? query, CancellationToken cancellationToken)
     {
         ViewData["Title"] = "AI Investigation Summary";
         ViewData["ActivePage"] = "AiInvestigationSummary";
+        ViewData["SearchQuery"] = query;
 
-        return View();
+        if (string.IsNullOrWhiteSpace(query))
+        {
+            return View(new List<Case>());
+        }
+
+        var allCases = await _caseRepository.GetAllCasesWithRelatedDataAsync(cancellationToken);
+        var term = query.Trim();
+
+        var matches = allCases
+            .Where(c =>
+                c.CaseNumber.Contains(term, StringComparison.OrdinalIgnoreCase)
+                || c.Title.Contains(term, StringComparison.OrdinalIgnoreCase)
+                || c.CaseId.ToString().Contains(term, StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(c => c.OpenedOn)
+            .ToList();
+
+        return View(matches);
     }
 
     [HttpGet]

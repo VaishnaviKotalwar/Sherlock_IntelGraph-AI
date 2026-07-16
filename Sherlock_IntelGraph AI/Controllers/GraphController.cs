@@ -21,20 +21,59 @@ public class GraphController : ControllerBase
     [HttpGet("{caseId:int}/graph")]
     public async Task<ActionResult<GraphResponseDto>> GetGraph(int caseId, CancellationToken cancellationToken)
     {
-        var investigationCase = await _caseRepository.GetGraphDataAsync(caseId, cancellationToken);
-        if (investigationCase is null)
+        var allCases = await _caseRepository.GetAllCasesWithRelatedDataAsync(cancellationToken);
+        var selectedCase = allCases.SingleOrDefault(c => c.CaseId == caseId);
+        if (selectedCase is null)
         {
             return NotFound();
         }
 
-        var response = _graphService.BuildGraph(
-            investigationCase,
-            investigationCase.CasePersons.Select(cp => cp.Person).ToList(),
-            investigationCase.CaseVehicles.Select(cv => cv.Vehicle).ToList(),
-            investigationCase.CasePhones.Select(cp => cp.Phone).ToList(),
-            investigationCase.CaseLocations.Select(cl => cl.Location).ToList(),
-            investigationCase.Relationships.ToList());
+        var relatedCaseIds = new HashSet<int> { selectedCase.CaseId };
+
+        foreach (var relationship in selectedCase.Relationships)
+        {
+            if (TryExtractTargetCaseId(relationship.Description, out var targetCaseId))
+            {
+                relatedCaseIds.Add(targetCaseId);
+            }
+        }
+
+        var graphCases = allCases
+            .Where(c => relatedCaseIds.Contains(c.CaseId))
+            .ToList();
+
+        var response = _graphService.BuildGraph(caseId, graphCases);
 
         return Ok(response);
+    }
+
+    private static bool TryExtractTargetCaseId(string? description, out int caseId)
+    {
+        caseId = 0;
+        if (string.IsNullOrWhiteSpace(description))
+        {
+            return false;
+        }
+
+        const string marker = "TargetCaseId=";
+        var markerIndex = description.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+        if (markerIndex < 0)
+        {
+            return false;
+        }
+
+        var start = markerIndex + marker.Length;
+        var end = start;
+        while (end < description.Length && char.IsDigit(description[end]))
+        {
+            end++;
+        }
+
+        if (end == start)
+        {
+            return false;
+        }
+
+        return int.TryParse(description[start..end], out caseId) && caseId > 0;
     }
 }
